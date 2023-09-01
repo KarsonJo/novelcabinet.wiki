@@ -142,3 +142,27 @@ Book的POST请求默认是幂等的，也就是会阻止名称、作者完全重
 2. volume/chapter will be **removed** if not in body
 3. volume/chapter order in body will be applied as menu order
 
+# 获取封面
+## 定义
+| method | endpoint | permission |
+|--|--|--|
+| GET | /books/\<bookId\>/cover | import |
+
+# 上传封面
+
+## 定义
+| method | endpoint | permission |
+|--|--|--|
+| POST | /books/\<bookId\>/cover | import |
+
+> 因为PHP的缺陷，不得不使用POST上传文件
+> 但该操作是幂等的，每次上传都会删除之前的封面图
+
+## 请求体
+### content type
+`multipart/form-data`
+
+### values
+| key | type | required | description |
+|--|--|--|--|
+| src | image(binary) | ✅ | |
